@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISARR AI & Analytics Personal Development Programme</title>
+  <style>
+    :root {
+      --bg: #0f172a;           /* slate-900 */
+      --panel: #111827;        /* gray-900 */
+      --muted: #94a3b8;        /* slate-400 */
+      --text: #e5e7eb;         /* gray-200 */
+      --accent: #22c55e;       /* green-500 */
+      --accent-2: #60a5fa;     /* blue-400 */
+      --accent-3: #f59e0b;     /* amber-500 */
+      --chip: #1f2937;         /* gray-800 */
+      --card: #0b1220;         /* custom dark */
+      --border: #1f2937;       /* gray-800 */
+      --danger: #ef4444;       /* red-500 */
+      --ok: #10b981;           /* emerald-500 */
+      --link: #93c5fd;         /* blue-300 */
+    }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji';
+      background: radial-gradient(1200px 700px at 20% -10%, #0b1530 10%, transparent 60%),
+                  radial-gradient(1200px 800px at 120% -10%, #0e1a3d 10%, transparent 60%),
+                  linear-gradient(180deg, #0a1024 0%, #0f172a 100%);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 12px; }
+    @media (min-width: 768px) { .container { padding: 20px; } body { font-size: 16px; } }
+
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px); background: linear-gradient(180deg, rgba(10,16,36,0.95) 0%, rgba(15,23,42,0.85) 100%); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; flex-direction: column; gap: 12px; padding: 12px; }
+    @media (min-width: 768px) { .header-inner { flex-direction: row; align-items: center; justify-content: space-between; padding: 14px 20px; gap: 16px; } }
+    .title { display: flex; flex-direction: column; gap: 4px; }
+    .title h1 { font-size: 18px; margin: 0; letter-spacing: 0.3px; line-height: 1.3; }
+    .title p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    @media (min-width: 768px) { .title h1 { font-size: 22px; } .title p { font-size: 13px; } .title { gap: 6px; } }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-start; }
+    @media (min-width: 768px) { .actions { gap: 10px; } }
+    button, .btn { background: linear-gradient(180deg, #1b2a4b 0%, #13213c 100%); color: var(--text); border: 1px solid var(--border); padding: 8px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; transition: transform 0.05s ease, background 0.2s ease, border-color 0.2s ease; min-height: 36px; }
+    @media (min-width: 768px) { button, .btn { padding: 10px 12px; font-size: 13px; border-radius: 10px; } }
+    button:hover, .btn:hover { border-color: #2a3b60; } button:active, .btn:active { transform: translateY(1px); }
+    .btn-blue { background: linear-gradient(180deg, #1f345c 0%, #162746 100%); border-color: #28426f; }
+    .btn-plain { background: #0e1529; }
+
+    .tabs { display: flex; gap: 6px; padding: 10px 12px 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    @media (min-width: 768px) { .tabs { gap: 8px; padding: 14px 20px 12px; } }
+    .tab { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #0c1428; font-size: 12px; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
+    @media (min-width: 768px) { .tab { padding: 10px 12px; border-radius: 10px; font-size: 13px; } }
+    .tab.active { background: linear-gradient(180deg, #213352 0%, #162743 100%); border-color: #2a3b60; }
+
+    .filters { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 0 12px 12px; }
+    @media (min-width: 480px) { .filters { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 768px) { .filters { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; padding: 0 20px 16px; } }
+    .filters .group { background: #0c1428; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+    @media (min-width: 768px) { .filters .group { border-radius: 12px; padding: 10px; } }
+    .filters label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 4px; }
+    @media (min-width: 768px) { .filters label { font-size: 12px; margin-bottom: 6px; } }
+    .filters input[type="text"], .filters select { width: 100%; padding: 8px 9px; border-radius: 6px; border: 1px solid #223150; background: #0a1024; color: var(--text); font-size: 12px; box-sizing: border-box; }
+    @media (min-width: 768px) { .filters input[type="text"], .filters select { padding: 9px 10px; border-radius: 8px; font-size: 13px; } }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    @media (min-width: 768px) { .chip-row { gap: 8px; } }
+    .chip { background: var(--chip); color: var(--text); padding: 5px 8px; border-radius: 16px; border: 1px solid var(--border); font-size: 11px; cursor: pointer; flex-shrink: 0; }
+    @media (min-width: 768px) { .chip { padding: 6px 10px; border-radius: 20px; font-size: 12px; } }
+    .chip.active { outline: 1px solid #385487; background: #0b1427; }
+
+    section.stage { margin: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #0b1220; }
+    @media (min-width: 768px) { section.stage { margin: 18px 20px; padding: 16px; border-radius: 14px; } }
+    .stage h2 { margin: 0 0 6px 0; font-size: 16px; line-height: 1.3; }
+    @media (min-width: 768px) { .stage h2 { font-size: 18px; margin-bottom: 8px; } }
+    .objective { color: var(--muted); font-size: 12px; margin-bottom: 8px; line-height: 1.4; }
+    @media (min-width: 768px) { .objective { font-size: 13px; margin-bottom: 10px; } }
+
+    .cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 768px) { .cards { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+    @media (min-width: 1100px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+    .card { background: linear-gradient(180deg, #0c1324 0%, #0a111f 100%); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 768px) { .card { border-radius: 14px; padding: 14px; gap: 10px; } }
+
+    /* Title row layout: always allow wrapping; keep cost aligned to the right */
+    .card .title-row { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    @media (min-width: 768px) { .card .title-row { gap: 10px; } }
+    .card .title-row .main { flex: 1 1 260px; min-width: 0; }
+    .card h3 { margin: 0 0 2px 0; font-size: 14px; line-height: 1.35; }
+    @media (min-width: 768px) { .card h3 { font-size: 16px; } }
+
+    .provider { color: var(--muted); font-size: 11px; line-height: 1.35; margin-top: 2px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    @media (min-width: 768px) { .provider { font-size: 12px; margin-top: 3px; gap: 8px; } }
+
+    /* Cost banner - wrap and stay to the right with breathing room */
+    .cost { font-size: 11px; color: #c7f9cc; background: #0d2c23; padding: 6px 8px; border-radius: 8px; border: 1px solid #20493e; align-self: flex-start; line-height: 1.35; display: inline-block; white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 280px; margin-left: auto; }
+    @media (min-width: 768px) { .cost { font-size: 12px; max-width: 330px; } }
+    @media (max-width: 767px) { .cost { max-width: 100%; margin-left: 0; } }
+
+    .desc { font-size: 12px; color: var(--text); opacity: 0.95; line-height: 1.45; }
+    @media (min-width: 768px) { .desc { font-size: 13px; } }
+    .why { font-size: 11px; color: var(--muted); border-left: 3px solid #28426f; padding-left: 10px; line-height: 1.45; }
+    @media (min-width: 768px) { .why { font-size: 12px; } }
+
+    .card .link-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; border-top: 1px dashed #1d2a45; padding-top: 10px; }
+    @media (min-width: 768px) { .card .link-row { gap: 8px; } }
+    .card a { color: var(--link); text-decoration: none; font-size: 12px; }
+    .card a:hover { text-decoration: underline; }
+    .plan-controls { display: flex; gap: 6px; align-items: center; }
+    @media (min-width: 768px) { .plan-controls { gap: 8px; } }
+
+    .badge { font-size: 10px; color: #fde68a; background: #2a1f07; padding: 3px 7px; border: 1px solid #4b3a13; border-radius: 999px; line-height: 1; }
+    @media (min-width: 768px) { .badge { font-size: 11px; padding: 4px 8px; } }
+    .badge.free { color: #bbf7d0; background: #052e23; border-color: #115e4a; }
+    .badge.monthly { color: #bfdbfe; background: #0a264f; border-color: #174a8b; }
+    .badge.onetime { color: #fde68a; background: #2a1f07; border-color: #4b3a13; }
+
+    .table-wrap { margin: 12px; padding: 12px; background: #0b1220; border: 1px solid var(--border); border-radius: 12px; overflow: auto; }
+    @media (min-width: 768px) { .table-wrap { margin: 18px 20px; padding: 14px; border-radius: 14px; } }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { border-bottom: 1px solid #1e293b; padding: 8px; text-align: left; font-size: 12px; vertical-align: top; }
+    @media (min-width: 768px) { th, td { padding: 10px; font-size: 13px; } }
+    th { position: sticky; top: 0; background: #0e162a; z-index: 1; font-weight: 600; }
+
+    .plan { margin: 12px; padding: 12px; background: #0b1220; border: 1px solid var(--border); border-radius: 12px; }
+    @media (min-width: 768px) { .plan { margin: 18px 20px; padding: 14px; border-radius: 14px; } }
+    .plan h3 { margin-top: 0; font-size: 16px; }
+    @media (min-width: 768px) { .plan h3 { font-size: 18px; } }
+    .plan-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 768px) { .plan-list { gap: 10px; } }
+    .plan-item { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: #0c1428; }
+    @media (min-width: 768px) { .plan-item { gap: 8px; padding: 10px; border-radius: 10px; } }
+    .plan-item .meta { font-size: 11px; color: var(--muted); line-height: 1.3; }
+    @media (min-width: 768px) { .plan-item .meta { font-size: 12px; } }
+    .totals { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    @media (min-width: 768px) { .totals { gap: 12px; margin-top: 10px; } }
+    .pill { background: #0e1529; border: 1px solid var(--border); border-radius: 999px; padding: 6px 8px; font-size: 11px; }
+    @media (min-width: 768px) { .pill { padding: 8px 10px; font-size: 12px; } }
+
+    .guide { margin: 12px; padding: 12px; background: #0b1220; border: 1px solid var(--border); border-radius: 12px; }
+    @media (min-width: 768px) { .guide { margin: 18px 20px; padding: 14px; border-radius: 14px; } }
+    .guide h3, .guide h4 { font-size: 16px; margin-top: 0; }
+    @media (min-width: 768px) { .guide h3, .guide h4 { font-size: 18px; } }
+    .guide ul { padding-left: 16px; }
+    .guide li { margin-bottom: 8px; line-height: 1.4; font-size: 13px; }
+    @media (min-width: 768px) { .guide li { font-size: 14px; } }
+
+    footer { color: var(--muted); font-size: 11px; text-align: center; padding: 16px; line-height: 1.4; }
+    @media (min-width: 768px) { footer { font-size: 12px; padding: 20px; } }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 767px) {
+      button, .btn, .tab, .chip { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+      .card .title-row { flex-direction: column; align-items: flex-start; }
+      .cost { align-self: flex-start; margin-top: 4px; }
+      .plan-controls label { min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 4px; }
+      .plan-controls input[type="checkbox"] { width: 18px; height: 18px; flex-shrink: 0; }
+      .table-wrap { -webkit-overflow-scrolling: touch; }
+      .filters input[type="text"], .filters select { min-height: 44px; -webkit-appearance: none; appearance: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner container">
+      <div class="title">
+        <h1>ISARR AI & Analytics Personal Development Programme</h1>
+        <p>Comprehensive learning path with explanations, costs, and interactive planning</p>
+      </div>
+      <div class="actions">
+        <button id="exportCsv" class="btn-blue" title="Export selected learning plan as CSV">Export Plan CSV</button>
+      </div>
+    </div>
+    <div class="tabs container" role="tablist">
+      <div class="tab active" data-tab="catalogue" role="tab" aria-selected="true">Catalogue</div>
+      <div class="tab" data-tab="summary" role="tab">Summary Table</div>
+      <div class="tab" data-tab="plan" role="tab">My Plan</div>
+      <div class="tab" data-tab="guide" role="tab">Programme Guide</div>
+    </div>
+    <div class="filters container" id="filters">
+      <div class="group">
+        <label for="search">Search courses</label>
+        <input id="search" type="text" placeholder="Search by title, provider, or keywords..." />
+      </div>
+      <div class="group">
+        <label for="stageFilter">Filter by stage</label>
+        <select id="stageFilter">
+          <option value="all">All stages</option>
+          <option value="1">Stage 1: Strategic Foundations</option>
+          <option value="2">Stage 2: Data & Integration</option>
+          <option value="3">Stage 3: NoCode & GenAI</option>
+          <option value="4">Stage 4: Product & Leadership</option>
+          <option value="5">Stage 5: Responsible AI</option>
+          <option value="6">Stage 6: IndustrySpecific</option>
+        </select>
+      </div>
+      <div class="group">
+        <label>Cost type</label>
+        <div class="chip-row" id="costChips">
+          <div class="chip active" data-cost="all">All</div>
+          <div class="chip" data-cost="free">Free</div>
+          <div class="chip" data-cost="monthly">Subscription</div>
+          <div class="chip" data-cost="onetime">Onetime</div>
+        </div>
+      </div>
+      <div class="group">
+        <label>Quick actions</label>
+        <div class="chip-row">
+          <div class="chip" id="expandAll">Expand all</div>
+          <div class="chip" id="collapseAll">Collapse all</div>
+          <div class="chip" id="clearFilters">Clear filters</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="view-catalogue"></div>
+    <div id="view-summary" class="hidden">
+      <div class="table-wrap">
+        <table id="summary-table" aria-label="Summary of all resources with costs and rationale">
+          <thead>
+            <tr>
+              <th style="min-width: 80px;">Stage</th>
+              <th style="min-width: 260px;">Resource</th>
+              <th>Focus</th>
+              <th style="min-width: 90px;">Cost (GBP)</th>
+              <th>Rationale</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="view-plan" class="hidden">
+      <div class="plan">
+        <h3>My Learning Plan</h3>
+        <p class="objective">Select courses in the catalogue to add them to your plan. Use this dashboard to estimate costs and export to CSV.</p>
+        <div class="plan-list" id="plan-list"></div>
+        <div class="totals" id="totals"></div>
+      </div>
+    </div>
+
+    <div id="view-guide" class="hidden">
+      <div class="guide">
+        <h3>How to Use This Programme</h3>
+        <ul>
+          <li><strong>Progressive Learning:</strong> Follow stages in order for a comprehensive journey, or pick modules relevant to role and interests.</li>
+          <li><strong>Self-Paced:</strong> All courses are online and self-paced, allowing flexible integration with work schedules.</li>
+          <li><strong>Team Learning:</strong> Share key learnings in team meetings or internal forums to foster continuous improvement.</li>
+          <li><strong>Supplemental Workshops:</strong> Organize internal workshops or discussion groups to apply concepts to ISARR projects.</li>
+          <li><strong>Budget Planning:</strong> Use the costs to plan professional development budgets and prioritize high-impact courses.</li>
+          <li><strong>Enterprise Licensing:</strong> For larger groups, check business/enterprise pricing to reduce per-user cost and unlock admin features.</li>
+        </ul>
+        <h4>Notes on Costs</h4>
+        <ul>
+          <li><strong>Free to Audit:</strong> Many platforms allow free access; certificates typically cost extra.</li>
+          <li><strong>Subscriptions:</strong> LinkedIn Learning and Brilliant offer monthly/annual plans; team licenses can be cost-effective.</li>
+          <li><strong>Executive Programmes:</strong> Premium-priced (e.g., MIT Sloan) — reserve for senior leaders or capstone experiences.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    This page is self-contained for easy sharing and downloading. Prices are estimates (GBP) and may vary.
+  </footer>
+
+  <script>
+    const resources = [
+      { id: 'c1', stage: 1, stageTitle: 'Stage 1: Strategic AI Foundations', objective: 'Build a clear, non-technical understanding of AI, its business value, and how it is transforming industries.', title: 'AI For Everyone', provider: 'Coursera (Andrew Ng)', link: 'https://www.coursera.org/learn/ai-for-everyone', focus: 'AI literacy', costType: 'monthly', costText: 'Free to audit; £39/month for certificate (typically 1 month to complete)', currency: 'GBP', costMin: 0, costMax: 39, why: 'Gold standard for non-technical AI literacy. Explains AI concepts, business applications, and how to lead AI projects in plain language with real-world examples. Ideal for anyone new to AI or seeking business impact understanding.' },
+      { id: 'c2', stage: 1, stageTitle: 'Stage 1: Strategic AI Foundations', objective: 'Build a clear, non-technical understanding of AI, its business value, and how it is transforming industries.', title: 'Artificial Intelligence: Implications for Business Strategy', provider: 'edX (MIT Sloan, xPRO)', link: 'https://executive-ed.xpro.mit.edu/artificial-intelligence-implications-for-business-strategy', focus: 'Strategy', costType: 'onetime', costText: 'Approx. £2,000 (6-week executive programme; group/enterprise rates may be available)', currency: 'GBP', costMin: 2000, costMax: 2000, why: 'Provides a strategic framework for evaluating and implementing AI in business. Designed for leaders and decision-makers, focusing on competitive advantage, organizational change, and value creation.' },
+      { id: 'c3', stage: 2, stageTitle: 'Stage 2: Data, Analytics, and AI Integration', objective: 'Bridge existing analytics expertise with AI, focusing on practical integration and value creation.', title: 'Data Science for Business Leaders', provider: 'edX (Microsoft)', link: 'https://www.edx.org/learn/data-science/data-science-for-business-leaders', focus: 'Analytics & AI', costType: 'onetime', costText: 'Free to audit; £150–£200 for certificate', currency: 'GBP', costMin: 0, costMax: 200, why: 'Connects data science and AI to business outcomes, using real-world case studies. Perfect for those who understand analytics and want to see how AI extends impact.' },
+      { id: 'c4', stage: 2, stageTitle: 'Stage 2: Data, Analytics, and AI Integration', objective: 'Bridge existing analytics expertise with AI, focusing on practical integration and value creation.', title: 'AI in Practice: Applying AI and Machine Learning', provider: 'LinkedIn Learning', link: 'https://www.linkedin.com/learning/ai-in-practice-applying-ai-and-machine-learning', focus: 'Practical AI', costType: 'monthly', costText: 'Included with LinkedIn Learning subscription (£25–£40/month; free trial available)', currency: 'GBP', costMin: 25, costMax: 40, why: 'Offers practical, business-focused examples of AI/ML in action, including how to integrate them with existing analytics workflows.' },
+      { id: 'c5', stage: 2, stageTitle: 'Stage 2: Data, Analytics, and AI Integration', objective: 'Bridge existing analytics expertise with AI, focusing on practical integration and value creation.', title: 'Brilliant.org (Selected Courses)', provider: 'Brilliant', link: 'https://brilliant.org/', focus: 'Foundations', costType: 'monthly', costText: '£10–£20/month (annual plan cheaper; team plans available)', currency: 'GBP', costMin: 10, costMax: 20, why: 'Interactive courses in probability, statistics, and neural networks to build conceptual foundations. Useful for deepening intuition for data & AI without coding.', extra: 'Recommended courses: Statistics Fundamentals; Probability Fundamentals; Neural Networks (Introductory).' },
+      { id: 'c6', stage: 3, stageTitle: 'Stage 3: No-Code AI & Generative AI Tools', objective: 'Enable staff to experiment with and apply AI using no-code tools, and understand the business impact of generative AI.', title: 'Introduction to Generative AI', provider: 'Google Cloud Skills Boost', link: 'https://www.cloudskillsboost.google/paths/118', focus: 'Generative AI', costType: 'free', costText: 'Free (most introductory content); some advanced labs may require credits (£20–£40 for full access)', currency: 'GBP', costMin: 0, costMax: 40, why: 'Covers basics of generative AI (e.g., ChatGPT-style systems, image models) and their business applications, without requiring programming.' },
+      { id: 'c7', stage: 3, stageTitle: 'Stage 3: No-Code AI & Generative AI Tools', objective: 'Enable staff to experiment with and apply AI using no-code tools, and understand the business impact of generative AI.', title: 'Microsoft Power Platform AI Builder', provider: 'Microsoft Learn', link: 'https://learn.microsoft.com/en-us/power-platform/ai-builder/', focus: 'No-code AI', costType: 'monthly', costText: 'Learning content free; production use requires Power Platform license (from £7.50/user/month, features vary)', currency: 'GBP', costMin: 0, costMax: 7.5, why: 'Allows users to create and deploy AI models with a no-code interface to automate and enhance business processes.' },
+      { id: 'c8', stage: 4, stageTitle: 'Stage 4: AI Product Management & Leadership', objective: 'Equip staff to scope, lead, and deliver AI-powered products and solutions.', title: 'AI Product Management (Nanodegree)', provider: 'Udacity', link: 'https://www.udacity.com/course/ai-product-manager-nanodegree--nd088', focus: 'Leadership', costType: 'onetime', costText: 'Approx. £1,000–£1,200 (3-month access; discounts/scholarships may be available)', currency: 'GBP', costMin: 1000, costMax: 1200, why: 'Tailored for non-technical professionals managing AI projects. Covers full product lifecycle from ideation to deployment, focusing on business value and user needs.' },
+      { id: 'c9', stage: 5, stageTitle: 'Stage 5: Responsible AI, Ethics, and Governance', objective: 'Ensure all AI initiatives are ethical, compliant, and trustworthy.', title: 'Responsible AI (Learning Path)', provider: 'Microsoft Learn', link: 'https://learn.microsoft.com/en-us/training/paths/responsible-ai/', focus: 'Ethics', costType: 'free', costText: 'Free', currency: 'GBP', costMin: 0, costMax: 0, why: 'Provides practical frameworks for responsible AI development and deployment, including fairness, transparency, and accountability.' },
+      { id: 'c10', stage: 5, stageTitle: 'Stage 5: Responsible AI, Ethics, and Governance', objective: 'Ensure all AI initiatives are ethical, compliant, and trustworthy.', title: 'AI Ethics and Governance', provider: 'edX (Linux Foundation)', link: 'https://www.edx.org/learn/ai/ai-ethics-and-governance', focus: 'Governance', costType: 'onetime', costText: 'Free to audit; £150–£200 for certificate', currency: 'GBP', costMin: 0, costMax: 200, why: 'Deep dive into ethical and governance challenges of AI, with actionable guidance for organizations.' },
+      { id: 'c11', stage: 6, stageTitle: "Stage 6: Industry-Specific AI (Optional/Advanced)", objective: "Explore AI's impact in ISARR's target sectors (e.g., public sector, healthcare, logistics).", title: 'Industry-Specific AI Courses', provider: 'Coursera / edX / LinkedIn Learning', link: '#', focus: 'Sector focus', costType: 'onetime', costText: 'Varies; most are free to audit, certificates £30–£200', currency: 'GBP', costMin: 0, costMax: 200, why: 'Tailored case studies and best practices for your sector. Search for "AI in [Your Industry]" on major platforms to find focused content.' }
+    ];
+
+    const STAGE_ORDER = [1,2,3,4,5,6];
+
+    function renderCatalogue() {
+      const container = document.getElementById('view-catalogue');
+      container.innerHTML = '';
+      const stages = {};
+      for (const r of resources) {
+        if (!stages[r.stage]) stages[r.stage] = { title: r.stageTitle, objective: r.objective, items: [] };
+        stages[r.stage].items.push(r);
+      }
+      STAGE_ORDER.forEach(stageNum => {
+        const s = stages[stageNum]; if (!s) return;
+        const section = document.createElement('section');
+        section.className = 'stage';
+        section.dataset.stage = String(stageNum);
+        section.innerHTML = `
+          <h2>${s.title}</h2>
+          <div class="objective">${s.objective}</div>
+          <div class="cards"></div>
+        `;
+        const cards = section.querySelector('.cards');
+        s.items.forEach(item => {
+          const badges = getBadges(item);
+          const extra = item.extra ? `<div class=\"desc\"><em>${item.extra}</em></div>` : '';
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.dataset.id = item.id;
+          card.dataset.stage = item.stage;
+          card.dataset.costType = item.costType;
+          card.dataset.title = (item.title + ' ' + item.provider + ' ' + item.focus).toLowerCase();
+          card.dataset.costMin = item.costMin;
+          card.dataset.costMax = item.costMax;
+          card.innerHTML = `
+            <div class="title-row">
+              <div class="main">
+                <h3>${item.title}</h3>
+                <div class="provider">${item.provider} • <span class="badge ${item.costType}">${badges.costLabel}</span></div>
+              </div>
+              <div class="cost" title="Estimated cost range">${item.costText}</div>
+            </div>
+            <div class="desc"><strong>Focus:</strong> ${item.focus}</div>
+            ${extra}
+            <div class="why"><strong>Why this course?</strong> ${item.why}</div>
+            <div class="link-row">
+              <a href="${item.link}" target="_blank" rel="noopener">Open course</a>
+              <div class="plan-controls">
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" data-plan="${item.id}" /> Add to plan
+                </label>
+              </div>
+            </div>
+          `;
+          cards.appendChild(card);
+        });
+        container.appendChild(section);
+      });
+    }
+
+    function getBadges(item) {
+      let costLabel = 'Cost';
+      if (item.costType === 'free') costLabel = 'Free / Free to audit';
+      if (item.costType === 'monthly') costLabel = 'Subscription';
+      if (item.costType === 'onetime') costLabel = 'One-time / Certificate';
+      return { costLabel };
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const stageVal = document.getElementById('stageFilter').value;
+      const activeChip = Array.from(document.querySelectorAll('#costChips .chip')).find(c => c.classList.contains('active'));
+      const costVal = activeChip ? activeChip.dataset.cost : 'all';
+      document.querySelectorAll('.card').forEach(card => {
+        const matchSearch = q === '' || card.dataset.title.includes(q);
+        const matchStage = stageVal === 'all' || card.dataset.stage === stageVal;
+        const matchCost = costVal === 'all' || card.dataset.costType === costVal;
+        card.classList.toggle('hidden', !(matchSearch && matchStage && matchCost));
+      });
+    }
+
+    function expandAll(expand = true) { document.querySelectorAll('.why, .desc').forEach(el => el.style.display = expand ? 'block' : 'none'); }
+
+    function renderSummary() {
+      const tbody = document.querySelector('#summary-table tbody');
+      tbody.innerHTML = '';
+      const byStage = [...resources].sort((a,b) => a.stage - b.stage || a.title.localeCompare(b.title));
+      byStage.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>Stage ${r.stage}</td>
+          <td><a href="${r.link}" target="_blank" rel="noopener">${r.title}</a> <span style="color:var(--muted); font-size:12px">(${r.provider})</span></td>
+          <td>${r.focus}</td>
+          <td>${r.costText}</td>
+          <td>${r.why}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    const plan = new Map();
+    function togglePlan(id, add) { const res = resources.find(r => r.id === id); if (!res) return; if (add) plan.set(id, res); else plan.delete(id); renderPlan(); document.querySelectorAll(`input[type="checkbox"][data-plan="${id}"]`).forEach(cb => cb.checked = add); }
+
+    function renderPlan() {
+      const list = document.getElementById('plan-list');
+      const totals = document.getElementById('totals');
+      list.innerHTML = '';
+      totals.innerHTML = '';
+      if (plan.size === 0) { list.innerHTML = '<div class="plan-item"><div>No items selected yet. Add courses from the Catalogue.</div></div>'; return; }
+      [...plan.values()].forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'plan-item';
+        div.innerHTML = `
+          <div>
+            <div><strong>${item.title}</strong> <span class="meta">• Stage ${item.stage} • ${item.provider}</span></div>
+            <div class="meta">${item.focus} • ${item.costText}</div>
+          </div>
+          <div>
+            <button class="btn-plain" onclick="togglePlan('${item.id}', false)">Remove</button>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+      const aggregates = { free: 0, monthlyMin: 0, monthlyMax: 0, onetimeMin: 0, onetimeMax: 0 };
+      plan.forEach(item => {
+        if (item.costType === 'free') aggregates.free += 1;
+        else if (item.costType === 'monthly') { aggregates.monthlyMin += item.costMin; aggregates.monthlyMax += item.costMax; }
+        else if (item.costType === 'onetime') { aggregates.onetimeMin += item.costMin; aggregates.onetimeMax += item.costMax; }
+      });
+      const pills = [];
+      pills.push(`<span class="pill">Free items: ${aggregates.free}</span>`);
+      if (aggregates.monthlyMin + aggregates.monthlyMax > 0) pills.push(`<span class="pill">Estimated monthly total: £${aggregates.monthlyMin.toFixed(0)}–£${aggregates.monthlyMax.toFixed(0)}</span>`);
+      if (aggregates.onetimeMin + aggregates.onetimeMax > 0) { const same = aggregates.onetimeMin === aggregates.onetimeMax; pills.push(`<span class="pill">Estimated one‑time: ${same ? '£' + aggregates.onetimeMin.toFixed(0) : '£' + aggregates.onetimeMin.toFixed(0) + '–£' + aggregates.onetimeMax.toFixed(0)}</span>`); }
+      totals.innerHTML = pills.join('');
+    }
+
+    function setActiveTab(tabId) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
+      document.getElementById('view-catalogue').classList.toggle('hidden', tabId !== 'catalogue');
+      document.getElementById('view-summary').classList.toggle('hidden', tabId !== 'summary');
+      document.getElementById('view-plan').classList.toggle('hidden', tabId !== 'plan');
+      document.getElementById('view-guide').classList.toggle('hidden', tabId !== 'guide');
+    }
+
+    function exportCsv() {
+      if (plan.size === 0) { alert('No items in plan to export.'); return; }
+      const rows = [['Stage','Title','Provider','Focus','CostType','CostMinGBP','CostMaxGBP','CostText','Link']];
+      plan.forEach(r => rows.push(['Stage ' + r.stage, r.title, r.provider, r.focus, r.costType, r.costMin, r.costMax, r.costText, r.link]));
+      const csv = rows.map(row => row.map(cell => '"' + String(cell).replaceAll('"','""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ISARR_Learning_Plan.csv'; document.body.appendChild(a); a.click(); URL.revokeObjectURL(a.href); a.remove();
+    }
+
+    function bindEvents() {
+      document.getElementById('search').addEventListener('input', applyFilters);
+      document.getElementById('stageFilter').addEventListener('change', applyFilters);
+      document.getElementById('clearFilters').addEventListener('click', () => { document.getElementById('search').value = ''; document.getElementById('stageFilter').value = 'all'; document.querySelectorAll('#costChips .chip').forEach((c) => c.classList.toggle('active', c.dataset.cost === 'all')); applyFilters(); });
+      document.getElementById('expandAll').addEventListener('click', () => expandAll(true));
+      document.getElementById('collapseAll').addEventListener('click', () => expandAll(false));
+      document.querySelectorAll('#costChips .chip').forEach(chip => chip.addEventListener('click', () => { document.querySelectorAll('#costChips .chip').forEach(c => c.classList.remove('active')); chip.classList.add('active'); applyFilters(); }));
+      document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => setActiveTab(tab.dataset.tab)));
+      document.getElementById('exportCsv').addEventListener('click', exportCsv);
+      document.getElementById('view-catalogue').addEventListener('change', (e) => { const t = e.target; if (t && t.matches('input[type="checkbox"][data-plan]')) { togglePlan(t.dataset.plan, t.checked); } });
+    }
+
+    renderCatalogue();
+    renderSummary();
+    bindEvents();
+    applyFilters();
+    expandAll(true);
+
+    window.togglePlan = togglePlan;
+  </script>
+</body>
+</html>
